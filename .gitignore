@@ -1,0 +1,27 @@
+@"
+# Angular / Node
+node_modules/
+dist/
+.angular/
+
+# Java / Maven
+target/
+**/target/
+
+# H2 Database
+**/data/
+*.mv.db
+*.trace.db
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+"@ | Set-Content -Path ".gitignore"
+
+# Local backup
+frontend_backup/
