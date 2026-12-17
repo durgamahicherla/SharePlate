@@ -1,12 +1,20 @@
 # SharePlate – Food Rescue Platform 🌱
 
-A full-stack food donation platform that connects surplus food donors with local NGOs to help reduce food waste and support communities in need.
+A full-stack food rescue platform that connects surplus food donors with local NGOs to reduce food waste and support communities in need.
+
+## 🌐 Live Demo
+
+- **Frontend:** [SharePlate Live Website](https://shareplate-jade-delta.vercel.app/)
+- **Backend API:** [SharePlate Backend](https://shareplate-api-l73e.onrender.com)
+- **GitHub Repository:** [SharePlate on GitHub](https://github.com/durgamahicherla/SharePlate)
 
 ## 📌 About the Project
 
-SharePlate allows food donors such as restaurants and hostels to list their surplus food. NGOs can discover available donations in their city, match with donors, and schedule pickups.
+SharePlate is a food donation platform that allows restaurants, hostels, and other food donors to share surplus food with nearby NGOs.
 
-The platform provides a simple way to manage food donations and track their pickup status.
+NGOs can discover available food donations, find matching opportunities based on city, and schedule pickups.
+
+The platform helps simplify food donation management while encouraging food redistribution and reducing food waste.
 
 ## ✨ Features
 
@@ -14,12 +22,13 @@ The platform provides a simple way to manage food donations and track their pick
 - **Browse Donations:** View available food donations.
 - **Search & Filter:** Filter donations by city and food category.
 - **NGO Directory:** View registered NGO details.
-- **NGO Matching:** Find NGOs based on the donation city.
-- **Pickup Scheduling:** Schedule food pickups with selected NGOs.
+- **NGO Matching:** Find NGOs based on donation location.
+- **Pickup Scheduling:** Schedule pickups with selected NGOs.
 - **Donation Status Tracking:** Track Available, Scheduled, and Picked Up statuses.
-- **Donation History:** View previous donations and associated pickup details.
-- **Community Dashboard:** View total donations and donation status summaries.
-- **Data Persistence:** Store donation and pickup information using an H2 file database.
+- **Donation History:** View previous donations and pickup details.
+- **Community Dashboard:** View donation statistics and status summaries.
+- **Data Persistence:** Store donation and pickup information in PostgreSQL.
+- **Cloud Deployment:** Frontend deployed on Vercel and backend deployed on Render.
 
 ## 🛠️ Tech Stack
 
@@ -27,16 +36,17 @@ The platform provides a simple way to manage food donations and track their pick
 |---|---|
 | Frontend | Angular 18, TypeScript, HTML, CSS |
 | Backend | Java 17, Spring Boot 3.3.5 |
-| Database | H2 Database |
-| ORM | Spring Data JPA |
+| Database | Neon PostgreSQL |
+| ORM | Spring Data JPA, Hibernate |
 | Build Tool | Maven |
 | API Testing | Postman |
+| Deployment | Vercel, Render |
 | Version Control | Git & GitHub |
 
 ## 🏗️ Project Structure
 
 ```text
-SharePlate_Project/
+SharePlate/
 │
 ├── frontend/
 │   ├── src/
@@ -47,6 +57,7 @@ SharePlate_Project/
 │   └── angular.json
 │
 ├── backend/
+│   ├── Dockerfile
 │   ├── src/main/java/com/shareplate/
 │   │   ├── config/
 │   │   ├── controller/
@@ -65,7 +76,8 @@ SharePlate_Project/
 - Java 17
 - Maven
 - Node.js 18 or later
-- Angular CLI (if required by your local setup)
+- npm
+- Git
 
 ### 1. Clone the Repository
 
@@ -80,10 +92,29 @@ Open a terminal:
 
 ```bash
 cd backend
+```
+
+Configure the following environment variables with your PostgreSQL database credentials:
+
+- `DATABASE_URL` – JDBC PostgreSQL connection URL
+- `DB_USERNAME` – PostgreSQL username
+- `DB_PASSWORD` – PostgreSQL password
+
+For local PowerShell testing, set them in your terminal session:
+
+```powershell
+$env:DATABASE_URL="jdbc:postgresql://YOUR_HOST/YOUR_DATABASE?sslmode=require"
+$env:DB_USERNAME="YOUR_USERNAME"
+$env:DB_PASSWORD="YOUR_PASSWORD"
+```
+
+Then run:
+
+```bash
 mvn spring-boot:run
 ```
 
-Backend API runs at:
+Backend runs at:
 
 `http://localhost:8080`
 
@@ -117,34 +148,40 @@ Open the application:
 
 ## 🗄️ Database Configuration
 
-SharePlate currently uses an H2 file-based database for local development.
+SharePlate uses **Neon PostgreSQL** as its cloud-hosted relational database.
 
-**H2 Console:**
+- Database: PostgreSQL
+- Database Provider: Neon
+- ORM: Spring Data JPA
+- Schema Management: Hibernate (`ddl-auto=update`)
 
-`http://localhost:8080/h2-console`
+Database credentials are configured using environment variables and are not stored in the source code.
 
-**JDBC URL:**
+## 🚀 Deployment
 
-```text
-jdbc:h2:file:./data/shareplate
-```
+| Component | Platform |
+|---|---|
+| Angular Frontend | Vercel |
+| Spring Boot Backend | Render |
+| PostgreSQL Database | Neon |
 
-**Username:** `sa`
+**Live Application:**  
+https://shareplate-jade-delta.vercel.app/
 
-**Password:** Leave blank.
-
-## 🚀 Future Enhancements
+## 🔮 Future Enhancements
 
 - User authentication and role-based access.
 - GPS-based location matching.
 - Email and SMS notifications.
 - Food safety and expiry validation.
 - NGO verification.
-- Deployment with a production database.
+- AI-based donation and NGO recommendations.
 
 ## 📌 Project Status
 
-Currently developed as a functional full-stack MVP for learning and demonstrating Angular, Java, Spring Boot, REST APIs, and database integration.
+Successfully developed and deployed as a functional full-stack food rescue MVP.
+
+Core features including food donation, NGO matching, pickup scheduling, donation history, dashboard statistics, and database persistence have been tested.
 
 ## 👩‍💻 Developer
 
