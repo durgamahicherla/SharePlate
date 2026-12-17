@@ -315,7 +315,7 @@ interface Pickup {
 })
 export class AppComponent implements OnInit {
   private http = inject(HttpClient);
-  private readonly api = 'http://localhost:8080/api';
+  private readonly api = 'https://shareplate-api-l73e.onrender.com/api';
   donations: Donation[] = []; filteredDonations: Donation[] = []; ngos: Ngo[] = [];
   historyOpen = false;
 donationHistory: Donation[] = [];
